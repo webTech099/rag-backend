@@ -1,0 +1,16 @@
+import requests
+import xml.etree.ElementTree as ET
+
+def fetch_sitemap_urls(sitemap_url: str) -> list[str]:
+    resp = requests.get(sitemap_url)
+    resp.raise_for_status()
+    root = ET.fromstring(resp.text)
+    urls = []
+    for url in root.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc"):
+        urls.append(url.text)
+    return urls
+
+sitemap_urls = fetch_sitemap_urls(
+    "https://hackathon-physical-ai-humanoid-book-ten.vercel.app/sitemap.xml"
+)
+print("Found URLs:", sitemap_urls)
